@@ -17,7 +17,7 @@ export const site = {
    * Used for canonical links and Open Graph URLs.
    * Leave empty ('') until the site is deployed; canonical tags are then omitted.
    */
-  url: '',
+  url: 'https://portfolio-xi-plum-85.vercel.app',
 
   description:
     'Phoenix is a full-stack developer building web products with TypeScript, React, C# and ASP.NET Core — from tested back ends to careful interfaces.',
