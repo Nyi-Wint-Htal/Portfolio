@@ -1,17 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
-    <script
-      src="https://kit.fontawesome.com/770f4d94d3.js"
-      crossorigin="anonymous"
-    ></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Phoenix — Full-Stack Developer</title>
+    <meta name="description" content="Phoenix is a full-stack developer building web products with TypeScript, React, C# and ASP.NET Core — from tested back ends to careful interfaces." />
+    <meta name="author" content="Nyi Wint Htal" />
+    <meta name="theme-color" content="#101010" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phoenix" />
+    <meta property="og:title" content="Phoenix — Full-Stack Developer" />
+    <meta property="og:description" content="Full-stack developer building with TypeScript, React, C# and ASP.NET Core." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Apply the saved theme before first paint to avoid a flash. Dark is the default. -->
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        d.classList.add('js')
+        var m = 'dark'
+        try {
+          m = localStorage.getItem('phoenix-theme') || 'dark'
+        } catch (e) {}
+        if (m === 'system') m = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        if (m !== 'light') m = 'dark'
+        d.dataset.theme = m
+        d.style.colorScheme = m
+        if (m === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui; padding: 2rem; color: #fff; background: #101010">
+        Phoenix — Full-Stack Developer. This site needs JavaScript. Projects:
+        <a style="color: #f04444" href="https://github.com/Nyi-Wint-Htal">github.com/Nyi-Wint-Htal</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
